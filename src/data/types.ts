@@ -90,7 +90,8 @@ export type VisualId =
   | 'references'
   | 'data-ops'
   | 'call-stack'
-  | 'class-object';
+  | 'class-object'
+  | 'charts';
 
 export interface Mistake {
   text: Bi;
