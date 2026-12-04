@@ -43,6 +43,6 @@ Browser QA covered every page in both languages, at phone and desktop width, in 
 - **Progress is per browser.** It is stored in localStorage; export/import moves it between devices.
 - **Linear algebra** questions exist on Drive but are out of scope; they are a good next module ("Math for AI").
 
-## Next step (needs Omar's decision)
+## Deployment
 
-Choose a free host. GitHub Pages is recommended; Netlify and Cloudflare Pages are the alternatives. You create the account; then the site can be published. Steps are in `docs/HOSTING.md`. Nothing has been published, and no account has been created.
+Live on GitHub Pages: https://omarksa20i.github.io/omar-python-lab/ (repo `OmarKsa20i/omar-python-lab`). Every push to `main` re-runs all checks and only publishes if they pass. The live Lab was checked: Pyodide loads and tracing works.

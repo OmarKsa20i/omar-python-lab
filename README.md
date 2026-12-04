@@ -2,6 +2,8 @@
 
 **Don't Just Read Code. See How It Works.** — Python Learning & Visualization
 
+🌐 **الموقع:** https://omarksa20i.github.io/omar-python-lab/
+
 موقع تعليمي ثنائي اللغة (عربي / English) لتعلّم Python والتحضير لجزء Python في اختبار تحديد المستوى لتخصص الذكاء الاصطناعي في KAUST Academy.
 
 > ⚠ منصة تعليمية مستقلة. ليست تابعة لـ KAUST Academy ولا تُغني عن موادها الرسمية. قد يحتوي المحتوى على أخطاء — للملاحظات: qnamrte@gmail.com
