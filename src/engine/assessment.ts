@@ -83,12 +83,15 @@ export function selectQuestions(pool: Question[], o: SelectOptions): Question[] 
     if (!byTopic.has(q.topic)) byTopic.set(q.topic, []);
     byTopic.get(q.topic)!.push(q);
   }
-  for (const [topic, qs] of byTopic) {
-    // stable sort by priority (shuffle above randomises ties), then interleave difficulty levels
+  const topicOrder = shuffle([...byTopic.keys()], rng);
+  topicOrder.forEach((topic, i) => {
+    const qs = byTopic.get(topic)!;
+    // stable sort by priority (shuffle above randomises ties), then interleave difficulty levels.
+    // Each topic starts at a different level so a short mixed set is not all easy questions.
     qs.sort((a, b) => priority(a, o.progress) - priority(b, o.progress));
-    byTopic.set(topic, interleaveDifficulty(qs, o.progress));
-  }
-  const queues = shuffle([...byTopic.keys()], rng).map((t) => ({ topic: t, qs: byTopic.get(t)! }));
+    byTopic.set(topic, interleaveDifficulty(qs, o.progress, i % 3));
+  });
+  const queues = topicOrder.map((t) => ({ topic: t, qs: byTopic.get(t)! }));
   const out: Question[] = [];
   const target = Math.min(o.count, filtered.length);
 
@@ -124,13 +127,15 @@ export function selectQuestions(pool: Question[], o: SelectOptions): Question[] 
 }
 
 /** Interleave easy/medium/hard inside each priority bucket (unseen, open mistakes, seen) so buckets keep their order. */
-function interleaveDifficulty(qs: Question[], progress?: ProgressState): Question[] {
+function interleaveDifficulty(qs: Question[], progress?: ProgressState, start = 0): Question[] {
   const buckets = new Map<number, Question[]>();
   for (const q of qs) {
     const b = Math.floor(priority(q, progress));
     if (!buckets.has(b)) buckets.set(b, []);
     buckets.get(b)!.push(q);
   }
+  const levels: Difficulty[] = ['easy', 'medium', 'hard'];
+  const order = [...levels.slice(start), ...levels.slice(0, start)];
   const out: Question[] = [];
   for (const b of [...buckets.keys()].sort((x, y) => x - y)) {
     const byD: Record<Difficulty, Question[]> = { easy: [], medium: [], hard: [] };
@@ -138,7 +143,7 @@ function interleaveDifficulty(qs: Question[], progress?: ProgressState): Questio
     const size = buckets.get(b)!.length;
     let taken = 0;
     while (taken < size) {
-      for (const d of ['easy', 'medium', 'hard'] as Difficulty[]) {
+      for (const d of order) {
         const n = byD[d].shift();
         if (n) { out.push(n); taken++; }
       }

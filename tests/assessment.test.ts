@@ -27,6 +27,15 @@ describe('selectQuestions', () => {
     expect(Object.keys(counts).length).toBe(topicCount);
   });
 
+  it('mixes difficulty levels in a short mixed set (not all easy)', () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const qs = selectQuestions(allQuestions, { count: 12, rng: seededRng(seed) });
+      const easy = qs.filter((q) => q.difficulty === 'easy').length;
+      expect(easy).toBeLessThanOrEqual(8);
+      expect(qs.some((q) => q.difficulty !== 'easy')).toBe(true);
+    }
+  });
+
   it('respects difficulty and source filters', () => {
     const qs = selectQuestions(allQuestions, { count: 20, difficulties: ['hard'], sources: ['CHALLENGE'], rng: seededRng(4) });
     expect(qs.length).toBeGreaterThan(0);

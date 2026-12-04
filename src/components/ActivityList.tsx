@@ -25,14 +25,14 @@ export function ActivityList({ items, max = 8 }: { items: Activity[]; max?: numb
           const l = lessons.find((x) => x.exercise?.id === a.ref);
           what = l ? tr(l.title) : a.ref;
         } else if (a.kind === 'mock') {
-          what = t.nav.mock;
+          what = null; // the kind label already says "Mock exam"
         }
         return (
           <li key={i} className="flex flex-wrap items-center justify-between gap-2 py-2">
             <span>
               {a.ok === true && <span className="me-1 text-emerald-600" aria-label="correct">✓</span>}
               {a.ok === false && <span className="me-1 text-red-600" aria-label="incorrect">✗</span>}
-              <span className="text-slate-500 dark:text-slate-400">{t.progress.activity[a.kind]}</span> · {what}
+              <span className="text-slate-500 dark:text-slate-400">{t.progress.activity[a.kind]}</span>{what ? <> · {what}</> : null}
             </span>
             <time className="text-xs text-slate-500 dark:text-slate-400" dateTime={new Date(a.at).toISOString()}>{date.format(a.at)}</time>
           </li>

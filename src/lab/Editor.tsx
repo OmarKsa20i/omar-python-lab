@@ -4,6 +4,18 @@ import { python } from '@codemirror/lang-python';
 import { EditorState, StateEffect, StateField, type Extension } from '@codemirror/state';
 import { Decoration, type DecorationSet, keymap } from '@codemirror/view';
 import { indentWithTab } from '@codemirror/commands';
+import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
+import { tags } from '@lezer/highlight';
+
+// Uses the same tok-* classes as static code blocks, so colors follow light/dark mode.
+const highlight = HighlightStyle.define([
+  { tag: [tags.keyword, tags.controlKeyword, tags.definitionKeyword, tags.moduleKeyword, tags.operatorKeyword, tags.bool, tags.null, tags.self], class: 'tok-kw' },
+  { tag: [tags.string, tags.special(tags.string)], class: 'tok-str' },
+  { tag: tags.number, class: 'tok-num' },
+  { tag: tags.comment, class: 'tok-com' },
+  { tag: [tags.function(tags.definition(tags.variableName)), tags.definition(tags.className)], class: 'tok-def' },
+  { tag: tags.standard(tags.variableName), class: 'tok-bi' },
+]);
 
 const setMarks = StateEffect.define<{ trace: number | null; error: number | null }>();
 const marks = StateField.define<DecorationSet>({
@@ -52,6 +64,7 @@ export function Editor({ value, onChange, traceLine, errorLine, readOnly = false
     const exts: Extension[] = [
       basicSetup,
       python(),
+      syntaxHighlighting(highlight),
       marks,
       theme,
       keymap.of([{ key: 'Mod-Enter', run: () => (onRunRef.current?.(), true) }, indentWithTab]),

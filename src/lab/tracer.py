@@ -178,6 +178,8 @@ class _Tracer:
     def trace(self, frame, event, arg):
         if frame.f_code.co_filename != STUDENT_FILE:
             return None
+        if event == "call" and frame.f_code.co_name == "<module>":
+            return self.trace  # entering the program itself (line 0) is not a useful step
         if event in ("line", "call", "return", "exception"):
             if len(self.steps) >= self.max_steps:
                 self.truncated = True

@@ -71,7 +71,7 @@ export default function HomePage() {
           </div>
           <div className="mt-4">
             <ProgressBar value={(done / lessons.length) * 100} label={t.home.lessonsDone} />
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{t.home.accuracy}: {answered ? Math.round((correct / answered) * 100) : 0}% · {allQuestions.length} questions</p>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{t.home.accuracy}: {answered ? Math.round((correct / answered) * 100) : 0}% · {allQuestions.length} {t.home.bank}</p>
           </div>
           <LinkButton to="/progress" variant="ghost" className="mt-3 px-0">{t.nav.progress} →</LinkButton>
         </Card>
