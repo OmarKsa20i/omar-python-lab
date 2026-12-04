@@ -1,0 +1,65 @@
+# Omar Python Lab
+
+**Don't Just Read Code. See How It Works.** — Python Learning & Visualization
+
+موقع تعليمي ثنائي اللغة (عربي / English) لتعلّم Python والتحضير لجزء Python في اختبار تحديد المستوى لتخصص الذكاء الاصطناعي في KAUST Academy.
+
+> ⚠ منصة تعليمية مستقلة. ليست تابعة لـ KAUST Academy ولا تُغني عن موادها الرسمية. قد يحتوي المحتوى على أخطاء — للملاحظات: qnamrte@gmail.com
+
+## وش فيه؟ (What's inside)
+
+| القسم | الوصف |
+|---|---|
+| مسار التعلم | 5 وحدات، 29 درسًا، شرح بالعربي والإنجليزي، أمثلة مُتحقق منها بـ Python حقيقي، أخطاء شائعة، اختبر فهمك، تمارين |
+| مختبر Python | محرر كود يشغّل Python داخل المتصفح (Pyodide)، وتتبّع التنفيذ خطوة بخطوة: المتغيرات، الكائنات، المراجع، الإطارات |
+| التدريب | 167 سؤالًا (65 من أسئلة المقرر + 102 أصلية)، فلترة حسب الموضوع والصعوبة، نمط متوازن أو يركّز على نقاط الضعف |
+| مراجعة الأخطاء | كل سؤال أخطأت فيه يُحفظ وتقدر تعيد حلّه |
+| اختبار تجريبي | عدد وصعوبة حسب اختيارك، تعليم للمراجعة، تحليل حسب الموضوع |
+| التقدم | إحصائيات، حالة كل موضوع (متقن / يحتاج مراجعة)، توصيات، تصدير/استيراد |
+
+التقدم محفوظ في المتصفح فقط (localStorage). لا يوجد حساب ولا خادم ولا ذكاء اصطناعي خارجي.
+
+## التشغيل على جهازك (Run locally)
+
+تحتاج Node.js 24 و Python 3 (مع pandas) لتشغيل الفحوصات.
+
+```powershell
+npm install
+```
+
+```powershell
+npm run dev
+```
+
+ثم افتح الرابط اللي يطلع (مثل http://localhost:5173).
+
+## الأوامر (Scripts)
+
+| الأمر | وش يسوي |
+|---|---|
+| `npm run dev` | تشغيل الموقع للتطوير |
+| `npm run build` | بناء نسخة جاهزة للنشر في `dist/` |
+| `npm run preview` | معاينة نسخة `dist/` |
+| `npm run typecheck` | فحص TypeScript |
+| `npm test` | اختبارات المحرك (التقييم، التقدم، المحتوى) |
+| `npm run test:tracer` | اختبارات أداة التتبع بـ Python حقيقي |
+| `npm run validate` | فحص المحتوى (روابط، ترجمات، إجابات، تكرار) |
+| `npm run check:python` | تشغيل كل كود في الموقع بـ Python حقيقي ومقارنة المخرجات |
+| `npm run verify` | كل ما سبق + البناء |
+
+## إضافة محتوى (Adding content)
+
+- الأسئلة: `src/data/questions/` — الدروس: `src/data/lessons/` — الوحدات والمواضيع: `src/data/modules.ts`
+- بعد أي تعديل شغّل `npm run verify`. أي خطأ في المحتوى أو مخرجات غير صحيحة يوقف الفحص.
+
+## التوثيق (Docs)
+
+- [ARCHITECTURE.md](ARCHITECTURE.md) — كيف بُني الموقع
+- [docs/HOSTING.md](docs/HOSTING.md) — النشر المجاني
+- [docs/research/](docs/research/) — جرد المصادر، تقرير الاستخراج، جرد الأسئلة
+- [TEST_REPORT.md](TEST_REPORT.md) — نتائج الفحوصات
+- [FINAL_REPORT.md](FINAL_REPORT.md) — التقرير النهائي
+
+## المطوّر (Developer)
+
+Omar Al-Jahni — [qnamrte@gmail.com](mailto:qnamrte@gmail.com) · [LinkedIn](https://www.linkedin.com/in/omar-al-jahni-477809285/) · [X](https://x.com/omar998a)
