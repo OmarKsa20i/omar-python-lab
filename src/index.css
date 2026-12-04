@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, "Noto Sans Arabic", Tahoma, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-brand-50: #effaf8;
+  --color-brand-100: #d5f2ec;
+  --color-brand-500: #14907e;
+  --color-brand-600: #0f766e;
+  --color-brand-700: #0b5f59;
+  --color-brand-300: #5ccfbd;
+}
+
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-white text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200; }
+html[dir="rtl"] body { line-height: 1.75; }
+
+:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 4px; }
+
+/* Code is always LTR, even on Arabic pages */
+pre, code, .code, .cm-editor { direction: ltr; unicode-bidi: isolate; text-align: left; }
+
+/* Python syntax colors (static code blocks) */
+.tok-kw { color: #8839ef; }
+.tok-str { color: #b45309; }
+.tok-num { color: #0369a1; }
+.tok-com { color: #6b7280; font-style: italic; }
+.tok-bi { color: #0f766e; }
+.tok-def { color: #1d4ed8; }
+.dark .tok-kw { color: #c4a7ff; }
+.dark .tok-str { color: #fbbf72; }
+.dark .tok-num { color: #7dd3fc; }
+.dark .tok-com { color: #94a3b8; }
+.dark .tok-bi { color: #5eead4; }
+.dark .tok-def { color: #93c5fd; }
+
+.cm-editor { font-size: 14px; height: 100%; }
+.cm-editor.cm-focused { outline: none; }
+.cm-traceLine { background: rgba(20, 144, 126, 0.18); }
+.cm-errorLine { background: rgba(220, 38, 38, 0.15); }
+.dark .cm-traceLine { background: rgba(94, 234, 212, 0.16); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

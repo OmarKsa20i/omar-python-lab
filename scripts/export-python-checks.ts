@@ -5,6 +5,7 @@ import { allQuestions } from '../src/data/questions';
 import { lessons } from '../src/data/lessons';
 import { methodDemos } from '../src/data/methodDemos';
 import { labExamples } from '../src/data/labExamples';
+import { dataOps, setupCode, students, mentors } from '../src/data/dataOps';
 
 interface Item { id: string; code: string; stdout?: string; error?: string; errorLine?: number; mustRun?: boolean }
 const items: Item[] = [];
@@ -34,6 +35,22 @@ for (const d of methodDemos) {
 }
 for (const ex of labExamples) {
   items.push({ id: `lab-example:${ex.id}`, code: ex.code, stdout: ex.output, error: ex.error });
+}
+for (const op of dataOps) {
+  const expected = JSON.stringify(op.run(students));
+  const cmp = `
+import json
+expected = json.loads(r'''${expected}''')`;
+  items.push({ id: `data-op:${op.id}:pandas`, code: `${setupCode}
+${op.pandas}${cmp}
+print(result.to_dict(orient="records") == expected)`, stdout: 'True' });
+  const plainSetup = `import json
+rows = json.loads(r'''${JSON.stringify(students)}''')
+mentors = json.loads(r'''${JSON.stringify(mentors)}''')`;
+  const plainCmp = op.id === 'group' ? '\nresult = sorted(result, key=lambda r: r["track"])' : '';
+  items.push({ id: `data-op:${op.id}:plain`, code: `${plainSetup}
+${op.plain}${plainCmp}${cmp}
+print(result == expected)`, stdout: 'True' });
 }
 writeFileSync('.python-checks.json', JSON.stringify(items, null, 1));
 console.log(`Exported ${items.length} Python checks to .python-checks.json`);

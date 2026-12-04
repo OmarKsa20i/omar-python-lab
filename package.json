@@ -12,9 +12,11 @@
     "validate": "tsx scripts/validate-content.ts",
     "export:checks": "tsx scripts/export-python-checks.ts",
     "check:python": "tsx scripts/export-python-checks.ts && python scripts/check_python.py",
-    "verify": "npm run validate && npm run test && npm run check:python && npm run build"
+    "verify": "npm run typecheck && npm run validate && npm test && npm run test:tracer && npm run check:python && npm run build",
+    "test:tracer": "python tests/test_tracer.py"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.11.2",
     "@codemirror/lang-python": "^6.2.1",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.2",

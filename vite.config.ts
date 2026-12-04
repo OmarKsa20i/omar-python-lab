@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -7,5 +7,7 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
   worker: { format: 'es' },
+  // The main chunk is mostly lesson/question content (text); it gzips to ~180 kB.
+  build: { chunkSizeWarningLimit: 800 },
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
 });
