@@ -1,0 +1,5 @@
+node_modules
+dist
+.python-checks.json
+*.log
+.DS_Store
