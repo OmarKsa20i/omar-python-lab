@@ -19,6 +19,11 @@ export default function AboutPage() {
       </Card>
 
       <Card>
+        <h2 className="font-semibold">{t.about.privacyTitle}</h2>
+        <p className="mt-3 text-sm leading-relaxed">{t.about.privacyBody}</p>
+      </Card>
+
+      <Card>
         <h2 className="font-semibold">{t.about.developer}</h2>
         <p className="mt-2 text-lg">{tr(DEVELOPER.name)}</p>
         <ul className="mt-3 space-y-1 text-sm">

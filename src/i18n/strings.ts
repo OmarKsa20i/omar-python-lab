@@ -97,8 +97,14 @@ export const strings = {
     },
     about: {
       title: 'About', developer: 'Developer', contact: 'Contact', disclaimerTitle: 'Disclaimer', sources: 'Content sources',
+      privacyTitle: 'Privacy and analytics',
+      privacyBody: 'Analytics records page visits and general information such as country, browser and device type. It does not collect your code, answers or progress; those stay in your browser. You can decline analytics, and the site works the same.',
     },
     footer: { rights: 'All rights reserved.', contact: 'Contact', short: 'Independent learning tool. Not official KAUST Academy material. Content may contain errors.' },
+    consent: {
+      title: 'Analytics consent', text: 'We use Google Analytics to count visits and see which pages are useful. It sets cookies only if you accept.',
+      more: 'Learn more', accept: 'Accept', decline: 'Decline',
+    },
     notFound: 'Page not found.', backHome: 'Back to home',
   },
   ar: {
@@ -198,8 +204,14 @@ export const strings = {
     },
     about: {
       title: 'عن الموقع', developer: 'المطوّر', contact: 'التواصل', disclaimerTitle: 'إخلاء المسؤولية', sources: 'مصادر المحتوى',
+      privacyTitle: 'الخصوصية والتحليلات',
+      privacyBody: 'تسجّل التحليلات زيارات الصفحات ومعلومات عامة مثل الدولة والمتصفح ونوع الجهاز. ولا تجمع كودك أو إجاباتك أو تقدمك؛ فهذه تبقى في متصفحك. يمكنك رفض التحليلات، والموقع يعمل بنفس الطريقة.',
     },
     footer: { rights: 'جميع الحقوق محفوظة.', contact: 'تواصل', short: 'أداة تعلم مستقلة. ليست مادة رسمية من KAUST Academy. قد يحتوي المحتوى على أخطاء.' },
+    consent: {
+      title: 'الموافقة على التحليلات', text: 'نستخدم Google Analytics لمعرفة عدد الزيارات وأكثر الصفحات فائدة. لا يضع كوكيز إلا إذا وافقت.',
+      more: 'اعرف أكثر', accept: 'موافق', decline: 'رفض',
+    },
     notFound: 'الصفحة غير موجودة.', backHome: 'العودة للرئيسية',
   },
 } as const;

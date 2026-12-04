@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { Analytics } from './components/Analytics';
 import HomePage from './pages/HomePage';
 import LearnPage from './pages/LearnPage';
 import PracticePage from './pages/PracticePage';
@@ -17,6 +18,7 @@ const LabPage = lazy(() => import('./pages/LabPage'));
 export default function App() {
   return (
     <HashRouter>
+      <Analytics />
       <Layout>
         <Suspense fallback={<p className="text-slate-500">…</p>}>
           <Routes>
